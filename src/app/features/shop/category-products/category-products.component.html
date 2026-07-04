@@ -1,0 +1,81 @@
+<section class="category-page">
+  @if (isLoading()) {
+    <app-loading-spinner text="טוען מוצרים..."></app-loading-spinner>
+  } @else if (errorMessage()) {
+    <p class="empty-text">{{ errorMessage() }}</p>
+  } @else if (!category()) {
+    <div class="not-found">
+      <p>הקטגוריה לא נמצאה</p>
+      <a routerLink="/shop">חזרה לחנות</a>
+    </div>
+  } @else {
+    <header class="page-header">
+      <a routerLink="/shop" class="back-link">← חזרה לחנות</a>
+      <h1 class="page-title">{{ category()!.name }}</h1>
+      <p class="page-subtitle">{{ filteredProducts().length }} מוצרים</p>
+    </header>
+
+    <div class="filter-bar">
+      <input
+        type="search"
+        class="filter-search"
+        placeholder="חיפוש ב{{ category()!.name }}..."
+        [value]="searchQuery()"
+        (input)="onSearchChange($event)"
+      />
+
+      <select class="filter-select" [value]="sortBy()" (change)="onSortChange($event)">
+        <option value="name">מיון לפי שם</option>
+        <option value="price-asc">מחיר: נמוך לגבוה</option>
+        <option value="price-desc">מחיר: גבוה לנמוך</option>
+      </select>
+
+      @if (hasActiveFilters()) {
+        <button type="button" class="clear-btn" (click)="clearFilters()">נקה</button>
+      }
+    </div>
+
+    @if (products().length === 0) {
+      <p class="empty-text">אין מוצרים בקטגוריה זו</p>
+    } @else if (filteredProducts().length === 0) {
+      <p class="empty-text">לא נמצאו מוצרים לפי החיפוש</p>
+    } @else {
+      <div class="products-grid">
+        @for (product of filteredProducts(); track product.id) {
+          <a [routerLink]="['/shop/product', product.id]" class="product-card">
+            <div class="product-image-wrap">
+              <img
+                [ngSrc]="product.imageUrl || 'assets/product-placeholder.svg'"
+                [alt]="product.name"
+                width="320"
+                height="400"
+                loading="lazy"
+              />
+              @if (isNewProduct(product)) {
+                <span class="badge badge-new">חדש</span>
+              }
+              @if (isLowStock(product)) {
+                <span class="badge badge-sale">מלאי אחרון</span>
+              }
+            </div>
+
+            <div class="product-card-body">
+              @if (product.colors?.length) {
+                <div class="color-dots">
+                  @for (color of product.colors.slice(0, 4); track color) {
+                    <span class="color-dot" [ngStyle]="colorDotStyle(color)" [title]="color"></span>
+                  }
+                </div>
+              }
+
+              <p class="product-brand">{{ product.brand || product.name.split(' ')[0] }}</p>
+              <h3 class="product-title">{{ product.name }}</h3>
+              <p class="product-subtitle">גברים</p>
+              <p class="product-price">{{ product.price }} ₪</p>
+            </div>
+          </a>
+        }
+      </div>
+    }
+  }
+</section>

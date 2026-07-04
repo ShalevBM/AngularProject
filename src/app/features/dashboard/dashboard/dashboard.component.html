@@ -1,0 +1,47 @@
+<section class="dashboard">
+  <header class="dashboard-header">
+    <div class="user-summary">
+      <span class="user-avatar">{{ userInitial }}</span>
+      <div>
+        <h1 class="welcome-title">שלום, {{ userDisplayName }}</h1>
+        <p class="welcome-subtitle">מרכז החשבון שלך</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="cards-grid">
+    <a routerLink="/shop" class="dashboard-card">
+      <span class="card-icon" aria-hidden="true">🛍️</span>
+      <div>
+        <h3>חנות</h3>
+        <p>עיין במוצרים והמשך לקנות</p>
+      </div>
+    </a>
+
+    <a routerLink="/shop/orders" class="dashboard-card">
+      <span class="card-icon" aria-hidden="true">📦</span>
+      <div>
+        <h3>ההזמנות שלי</h3>
+        <p>צפה בהיסטוריית ההזמנות</p>
+      </div>
+    </a>
+
+    <a routerLink="/shop/profile" class="dashboard-card">
+      <span class="card-icon" aria-hidden="true">👤</span>
+      <div>
+        <h3>פרופיל</h3>
+        <p>עדכן את פרטי החשבון</p>
+      </div>
+    </a>
+
+    @if (isAdmin) {
+      <a routerLink="/admin" class="dashboard-card admin-card">
+        <span class="card-icon" aria-hidden="true">⚙️</span>
+        <div>
+          <h3>פאנל ניהול</h3>
+          <p>ניהול מוצרים, קטגוריות, הזמנות ומשתמשים</p>
+        </div>
+      </a>
+    }
+  </div>
+</section>

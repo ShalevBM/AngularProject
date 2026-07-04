@@ -1,0 +1,20 @@
+.info-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  direction: rtl;
+  text-align: right;
+}
+
+.page-title {
+  font-size: 1.6rem;
+  margin: 0 0 1.5rem 0;
+  color: #1a1a1a;
+}
+
+.info-page p {
+  line-height: 1.7;
+  color: #444444;
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+}

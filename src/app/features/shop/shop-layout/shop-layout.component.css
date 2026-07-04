@@ -1,0 +1,14 @@
+.shop-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  min-height: calc(100vh - 140px);
+  direction: rtl;
+  text-align: right;
+}
+
+@media (max-width: 480px) {
+  .shop-layout {
+    padding: 1rem;
+  }
+}

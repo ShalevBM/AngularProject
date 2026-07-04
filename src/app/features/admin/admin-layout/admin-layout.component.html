@@ -1,0 +1,37 @@
+<div class="admin-shell">
+  <header class="admin-topbar">
+    <div class="topbar-start">
+      <button
+        type="button"
+        class="sidebar-toggle"
+        (click)="toggleSidebar()"
+        [attr.aria-expanded]="sidebarOpen()"
+        aria-label="פתח תפריט ניהול"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a href="/shop" class="brand" (click)="goHome($event)">MenWear</a>
+      <span class="admin-badge">פאנל ניהול</span>
+    </div>
+    <a routerLink="/shop" class="back-to-shop">חזרה לחנות</a>
+  </header>
+
+  <div class="admin-body">
+    <aside class="admin-sidebar" [class.open]="sidebarOpen()">
+      <p class="sidebar-label">תפריט ניהול</p>
+      <nav class="sidebar-nav" aria-label="ניהול מערכת">
+        <a routerLink="/admin/products" routerLinkActive="active" (click)="closeSidebar()">מוצרים</a>
+        <a routerLink="/admin/categories" routerLinkActive="active" (click)="closeSidebar()">קטגוריות</a>
+        <a routerLink="/admin/orders" routerLinkActive="active" (click)="closeSidebar()">הזמנות</a>
+        <a routerLink="/admin/users" routerLinkActive="active" (click)="closeSidebar()">משתמשים</a>
+      </nav>
+      <a routerLink="/dashboard" class="account-link" (click)="closeSidebar()">החשבון שלי</a>
+    </aside>
+
+    <main class="admin-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

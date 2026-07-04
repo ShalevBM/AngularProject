@@ -1,0 +1,31 @@
+<section class="orders-page">
+  <h1>ההזמנות שלי</h1>
+
+  @if (isLoading()) {
+    <app-loading-spinner text="טוען הזמנות..."></app-loading-spinner>
+  } @else if (orders().length === 0) {
+    <p class="empty-text">עדיין אין לך הזמנות</p>
+  } @else {
+    <div class="orders-list">
+      @for (order of orders(); track order.id) {
+        <div class="order-card">
+          <div class="order-header">
+            <span class="order-id">הזמנה #{{ order.id }}</span>
+            <span class="order-status">{{ statusLabels[order.status] }}</span>
+          </div>
+
+          <div class="order-items">
+            @for (item of order.items; track item.productId + item.size + item.color) {
+              <div class="order-item-row">
+                <span>{{ item.name }} ({{ item.size }}, {{ item.color }}) x{{ item.quantity }}</span>
+                <span>{{ item.price * item.quantity }} ₪</span>
+              </div>
+            }
+          </div>
+
+          <p class="order-total">סה"כ: {{ order.totalPrice }} ₪</p>
+        </div>
+      }
+    </div>
+  }
+</section>

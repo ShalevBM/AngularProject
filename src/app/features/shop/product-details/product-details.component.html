@@ -1,0 +1,90 @@
+@if (isLoading()) {
+  <app-loading-spinner text="טוען מוצר..."></app-loading-spinner>
+} @else if (notFound()) {
+  <section class="details-not-found">
+    <p>המוצר לא נמצא</p>
+    <a routerLink="/shop">חזרה לחנות</a>
+  </section>
+} @else {
+  @if (product(); as p) {
+    <section class="details-page">
+      <div class="details-image">
+        <img
+          [ngSrc]="p.imageUrl || 'assets/product-placeholder.svg'"
+          [alt]="p.name"
+          width="600"
+          height="750"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="details-info">
+        <h1 class="product-name">{{ p.name }}</h1>
+        <p class="product-price">{{ p.price }} ₪</p>
+
+        @if (isOutOfStock()) {
+          <span class="stock-badge out-of-stock">אזל מהמלאי</span>
+        } @else if (isLowStock(p)) {
+          <span class="stock-badge low-stock">מלאי אחרון ({{ p.stock }} יחידות)</span>
+        } @else {
+          <span class="stock-badge in-stock">במלאי</span>
+        }
+
+        <p class="product-description">{{ p.description }}</p>
+
+        <div class="option-group">
+          <span class="option-label">מידה:</span>
+          <div class="option-values">
+            @for (size of p.sizes; track size) {
+              <button
+                type="button"
+                class="option-btn"
+                [class.selected]="selectedSize() === size"
+                [disabled]="isOutOfStock()"
+                (click)="selectSize(size)">
+                {{ size }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="option-group">
+          <span class="option-label">צבע:</span>
+          <div class="option-values">
+            @for (color of p.colors; track color) {
+              <button
+                type="button"
+                class="option-btn"
+                [class.selected]="selectedColor() === color"
+                [disabled]="isOutOfStock()"
+                (click)="selectColor(color)">
+                {{ color }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="quantity-group">
+          <span class="option-label">כמות:</span>
+          <div class="quantity-controls">
+            <button type="button" aria-label="הפחת כמות" [disabled]="isOutOfStock() || quantity() <= 1" (click)="decreaseQuantity()">-</button>
+            <span>{{ quantity() }}</span>
+            <button type="button" aria-label="הוסף כמות" [disabled]="isOutOfStock() || quantity() >= p.stock" (click)="increaseQuantity()">+</button>
+          </div>
+        </div>
+
+        @if (cartMessage()) {
+          <p class="cart-feedback" [class.error]="cartError()">{{ cartMessage() }}</p>
+        }
+
+        <button
+          type="button"
+          class="add-to-cart-btn"
+          [disabled]="!canAddToCart()"
+          (click)="addToCart()">
+          {{ isOutOfStock() ? 'אזל מהמלאי' : 'הוסף לעגלה' }}
+        </button>
+      </div>
+    </section>
+  }
+}

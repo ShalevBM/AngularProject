@@ -1,0 +1,112 @@
+.checkout-page {
+  max-width: 480px;
+  margin: 0 auto;
+  direction: rtl;
+  text-align: right;
+}
+
+.empty-text {
+  color: #666666;
+  font-size: 0.9rem;
+}
+
+.checkout-form {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.75rem;
+}
+
+.form-title {
+  font-size: 1.3rem;
+  margin: 0 0 1.25rem 0;
+  color: #1a1a1a;
+}
+
+.error-banner {
+  background-color: #fdecea;
+  color: #c0392b;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.order-summary {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.summary-title {
+  font-size: 1rem;
+  margin: 0 0 0.75rem 0;
+  color: #333333;
+}
+
+.summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.88rem;
+  padding: 0.35rem 0;
+  color: #444444;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.form-field label {
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+  color: #333333;
+}
+
+.form-field input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.form-field input:focus {
+  outline: none;
+  border-color: #1a1a1a;
+}
+
+.field-error {
+  color: #c0392b;
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
+}
+
+.order-total {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 1rem 0;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 0.7rem;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

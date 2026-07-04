@@ -1,0 +1,57 @@
+<section class="list-page">
+  <h1>משתמשים</h1>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  @if (isLoading()) {
+    <app-loading-spinner text="טוען משתמשים..."></app-loading-spinner>
+  } @else if (users().length === 0) {
+    <p class="empty-text">אין משתמשים להצגה</p>
+  } @else {
+    <div class="table-scroll">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>שם</th>
+          <th>אימייל</th>
+          <th>תפקיד</th>
+          <th>פעולות</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of users(); track user.uid) {
+          <tr>
+            <td>{{ user.displayName }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+              <select
+                [value]="user.role"
+                [disabled]="!canChangeRole(user)"
+                (change)="changeRole(user, $event)">
+                @for (role of roleOptions; track role) {
+                  <option [value]="role">{{ role === 'admin' ? 'מנהל' : 'משתמש' }}</option>
+                }
+              </select>
+            </td>
+            <td>
+              @if (canDelete(user)) {
+                <button type="button" class="delete-btn" (click)="requestDelete(user)">מחיקה</button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    </div>
+  }
+
+  <app-confirm-dialog
+    [isOpen]="!!userPendingDelete()"
+    title="מחיקת משתמש"
+    [message]="'למחוק את המשתמש ' + (userPendingDelete()?.displayName ?? '') + '?'"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()">
+  </app-confirm-dialog>
+</section>

@@ -1,0 +1,64 @@
+<section class="checkout-page">
+  @if (displayItems().length === 0) {
+    <p class="empty-text">אין פריטים לתשלום</p>
+    <a routerLink="/shop">חזרה לחנות</a>
+  } @else {
+    <form class="checkout-form" [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+      <h1 class="form-title">פרטי משלוח</h1>
+
+      @if (errorMessage()) {
+        <p class="error-banner">{{ errorMessage() }}</p>
+      }
+
+      <section class="order-summary" aria-label="סיכום הזמנה">
+        <h2 class="summary-title">פריטים בהזמנה</h2>
+        <ul class="summary-list">
+          @for (item of displayItems(); track item.productId + item.size + item.color) {
+            <li class="summary-item">
+              <span>{{ item.name }} — {{ item.size }}, {{ item.color }} × {{ item.quantity }}</span>
+              <span>{{ item.price * item.quantity }} ₪</span>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <div class="form-field">
+        <label for="fullName">שם מלא</label>
+        <input id="fullName" type="text" formControlName="fullName" />
+        @if (fullName?.invalid && fullName?.touched) {
+          <span class="field-error">יש להזין שם מלא (לפחות 2 תווים)</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="city">עיר</label>
+        <input id="city" type="text" formControlName="city" />
+        @if (city?.invalid && city?.touched) {
+          <span class="field-error">יש להזין עיר</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="street">רחוב ומספר</label>
+        <input id="street" type="text" formControlName="street" />
+        @if (street?.invalid && street?.touched) {
+          <span class="field-error">יש להזין רחוב ומספר</span>
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="phone">טלפון</label>
+        <input id="phone" type="tel" formControlName="phone" placeholder="05XXXXXXXX" />
+        @if (phone?.invalid && phone?.touched) {
+          <span class="field-error">יש להזין מספר טלפון ישראלי תקין (10 ספרות)</span>
+        }
+      </div>
+
+      <p class="order-total">סה"כ לתשלום: {{ totalPrice() }} ₪</p>
+
+      <button type="submit" class="submit-btn" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'שולח הזמנה...' : 'בצע הזמנה' }}
+      </button>
+    </form>
+  }
+</section>

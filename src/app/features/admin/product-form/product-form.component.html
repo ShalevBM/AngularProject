@@ -1,0 +1,86 @@
+<section class="form-page">
+  <form class="product-form" [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    <h1 class="form-title">{{ isEditMode() ? 'עריכת מוצר' : 'מוצר חדש' }}</h1>
+
+    @if (errorMessage()) {
+      <p class="error-banner">{{ errorMessage() }}</p>
+    }
+
+    <div class="form-field">
+      <label for="name">שם המוצר</label>
+      <input id="name" type="text" formControlName="name" />
+    </div>
+
+    <div class="form-field">
+      <label for="description">תיאור</label>
+      <textarea id="description" rows="3" formControlName="description"></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-field">
+        <label for="price">מחיר (₪)</label>
+        <input id="price" type="number" formControlName="price" />
+      </div>
+
+      <div class="form-field">
+        <label for="stock">מלאי</label>
+        <input id="stock" type="number" formControlName="stock" />
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="categoryId">קטגוריה</label>
+      <select id="categoryId" formControlName="categoryId" [disabled]="categories().length === 0">
+        <option value="" disabled>בחר קטגוריה</option>
+        @for (category of categories(); track category.id) {
+          <option [value]="category.id">{{ category.name }}</option>
+        }
+      </select>
+      @if (categoriesError()) {
+        <p class="field-error">{{ categoriesError() }}</p>
+      } @else if (categories().length === 0) {
+        <p class="field-hint">
+          אין קטגוריות עדיין.
+          <a routerLink="/admin/categories/new">צור קטגוריה קודם</a>
+          ואז חזור לטופס הזה.
+        </p>
+      }
+    </div>
+
+    <div class="form-row">
+      <div class="form-field">
+        <label for="sizes">מידות (מופרדות בפסיק)</label>
+        <input id="sizes" type="text" formControlName="sizes" placeholder="S, M, L, XL" />
+      </div>
+
+      <div class="form-field">
+        <label for="colors">צבעים (מופרדים בפסיק)</label>
+        <input id="colors" type="text" formControlName="colors" placeholder="שחור, לבן, כחול" />
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="imageUrl">קישור לתמונה</label>
+      <input
+        id="imageUrl"
+        type="url"
+        formControlName="imageUrl"
+        placeholder="https://example.com/image.jpg"
+        (input)="onImageUrlChange()"
+      />
+      <span class="field-hint">הדבק קישור לתמונה מהאינטרנט (עובד בלי Firebase Storage)</span>
+    </div>
+
+    <div class="form-field">
+      <label for="image">או העלאת קובץ (דורש Firebase Storage / Blaze)</label>
+      <input id="image" type="file" accept="image/*" (change)="onFileSelected($event)" />
+      @if (previewUrl()) {
+        <img [src]="previewUrl()" alt="תצוגה מקדימה" class="image-preview" />
+      }
+    </div>
+
+    <button type="submit" class="submit-btn" [disabled]="isSubmitting() || categories().length === 0">
+      {{ isSubmitting() ? 'שומר...' : (isEditMode() ? 'עדכן מוצר' : 'שמור מוצר') }}
+    </button>
+  </form>
+</section>

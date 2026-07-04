@@ -1,0 +1,38 @@
+<section class="form-page">
+  <form class="category-form" [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+    <h1 class="form-title">{{ isEditMode() ? 'עריכת קטגוריה' : 'קטגוריה חדשה' }}</h1>
+
+    @if (errorMessage()) {
+      <p class="error-banner">{{ errorMessage() }}</p>
+    }
+
+    <div class="form-field">
+      <label for="name">שם הקטגוריה</label>
+      <input id="name" type="text" formControlName="name" />
+    </div>
+
+    <div class="form-field">
+      <label for="imageUrl">קישור לתמונה</label>
+      <input
+        id="imageUrl"
+        type="url"
+        formControlName="imageUrl"
+        placeholder="https://example.com/image.jpg"
+        (input)="onImageUrlChange()"
+      />
+      <span class="field-hint">הדבק קישור לתמונה מהאינטרנט (עובד בלי Firebase Storage)</span>
+    </div>
+
+    <div class="form-field">
+      <label for="image">או העלאת קובץ (דורש Firebase Storage / Blaze)</label>
+      <input id="image" type="file" accept="image/*" (change)="onFileSelected($event)" />
+      @if (previewUrl()) {
+        <img [src]="previewUrl()" alt="תצוגה מקדימה" class="image-preview" />
+      }
+    </div>
+
+    <button type="submit" class="submit-btn" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'שומר...' : (isEditMode() ? 'עדכן קטגוריה' : 'שמור קטגוריה') }}
+    </button>
+  </form>
+</section>

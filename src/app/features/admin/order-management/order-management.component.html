@@ -1,0 +1,54 @@
+<section class="list-page">
+  <h1>הזמנות</h1>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  @if (isLoading()) {
+    <app-loading-spinner text="טוען הזמנות..."></app-loading-spinner>
+  } @else if (orders().length === 0) {
+    <p class="empty-text">אין הזמנות להצגה</p>
+  } @else {
+    <div class="table-scroll">
+    <table class="order-table">
+      <thead>
+        <tr>
+          <th>מזהה הזמנה</th>
+          <th>לקוח</th>
+          <th>סה"כ</th>
+          <th>סטטוס</th>
+          <th>פעולות</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of orders(); track order.id) {
+          <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.shippingAddress?.fullName }}</td>
+            <td>{{ order.totalPrice }} ₪</td>
+            <td>
+              <select [value]="order.status" (change)="updateStatus(order, $any($event.target).value)">
+                @for (status of statusOptions; track status) {
+                  <option [value]="status">{{ statusLabels[status] }}</option>
+                }
+              </select>
+            </td>
+            <td>
+              <button type="button" class="delete-btn" (click)="requestDelete(order)">מחיקה</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    </div>
+  }
+
+  <app-confirm-dialog
+    [isOpen]="!!orderPendingDelete()"
+    title="מחיקת הזמנה"
+    [message]="'למחוק את ההזמנה ' + (orderPendingDelete()?.id ?? '') + '?'"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()">
+  </app-confirm-dialog>
+</section>

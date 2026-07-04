@@ -1,0 +1,55 @@
+<section class="auth-page">
+  <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <h1 class="auth-title">התחברות</h1>
+
+    @if (errorMessage()) {
+      <p class="error-banner">{{ errorMessage() }}</p>
+    }
+
+    <div class="form-field">
+      <label for="email">אימייל</label>
+      <input id="email" type="email" formControlName="email" />
+      @if (email?.invalid && email?.touched) {
+        <span class="field-error">יש להזין אימייל תקין</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="password">סיסמה</label>
+      <input id="password" type="password" formControlName="password" />
+      @if (password?.invalid && password?.touched) {
+        <span class="field-error">סיסמה חייבת להכיל לפחות 6 תווים</span>
+      }
+    </div>
+
+    <button type="button" class="link-btn" (click)="toggleResetForm()">
+      {{ showResetForm() ? 'חזרה להתחברות' : 'שכחתי סיסמה' }}
+    </button>
+
+    @if (showResetForm()) {
+      <div class="reset-section" [formGroup]="resetForm">
+        <div class="form-field">
+          <label for="resetEmail">אימייל לאיפוס</label>
+          <input id="resetEmail" type="email" formControlName="resetEmail" />
+          @if (resetEmail?.invalid && resetEmail?.touched) {
+            <span class="field-error">יש להזין אימייל תקין</span>
+          }
+        </div>
+        @if (resetMessage()) {
+          <p class="reset-banner" [class.error]="resetError()">{{ resetMessage() }}</p>
+        }
+        <button type="button" class="secondary-btn" [disabled]="isResetting()" (click)="onResetPassword()">
+          {{ isResetting() ? 'שולח...' : 'שלח אימייל לאיפוס' }}
+        </button>
+      </div>
+    }
+
+    <button type="submit" class="submit-btn" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'מתחבר...' : 'התחבר' }}
+    </button>
+
+    <p class="auth-switch">
+      אין לך חשבון? <a routerLink="/register">הרשמה</a>
+    </p>
+  </form>
+</section>

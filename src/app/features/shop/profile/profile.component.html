@@ -1,0 +1,27 @@
+<section class="profile-page">
+  <form class="profile-form" [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <h1 class="form-title">הפרופיל שלי</h1>
+
+    @if (successMessage()) {
+      <p class="success-banner">{{ successMessage() }}</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="error-banner">{{ errorMessage() }}</p>
+    }
+
+    <div class="form-field">
+      <label>אימייל</label>
+      <input type="email" [value]="currentUser()?.email" disabled />
+    </div>
+
+    <div class="form-field">
+      <label for="displayName">שם מלא</label>
+      <input id="displayName" type="text" formControlName="displayName" />
+    </div>
+
+    <button type="submit" class="submit-btn" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'שומר...' : 'שמור שינויים' }}
+    </button>
+  </form>
+</section>

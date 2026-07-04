@@ -1,0 +1,41 @@
+<section class="auth-page">
+  <form class="auth-form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <h1 class="auth-title">הרשמה</h1>
+
+    @if (errorMessage()) {
+      <p class="error-banner">{{ errorMessage() }}</p>
+    }
+
+    <div class="form-field">
+      <label for="displayName">שם מלא</label>
+      <input id="displayName" type="text" formControlName="displayName" />
+      @if (displayName?.invalid && displayName?.touched) {
+        <span class="field-error">יש להזין שם (לפחות 2 תווים)</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="email">אימייל</label>
+      <input id="email" type="email" formControlName="email" />
+      @if (email?.invalid && email?.touched) {
+        <span class="field-error">יש להזין אימייל תקין</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="password">סיסמה</label>
+      <input id="password" type="password" formControlName="password" />
+      @if (password?.invalid && password?.touched) {
+        <span class="field-error">סיסמה חייבת להכיל לפחות 6 תווים</span>
+      }
+    </div>
+
+    <button type="submit" class="submit-btn" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'נרשם...' : 'הרשמה' }}
+    </button>
+
+    <p class="auth-switch">
+      כבר יש לך חשבון? <a routerLink="/login">התחברות</a>
+    </p>
+  </form>
+</section>

@@ -1,0 +1,57 @@
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.dialog-box {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 360px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  direction: rtl;
+  text-align: right;
+}
+
+.dialog-title {
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem 0;
+  color: #1a1a1a;
+}
+
+.dialog-message {
+  font-size: 0.9rem;
+  color: #555555;
+  margin: 0 0 1.5rem 0;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
+
+.cancel-btn,
+.confirm-btn {
+  padding: 0.5rem 1.1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: none;
+}
+
+.cancel-btn {
+  background-color: #f0f0f0;
+  color: #333333;
+}
+
+.confirm-btn {
+  background-color: #c0392b;
+  color: #ffffff;
+}

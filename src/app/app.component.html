@@ -1,0 +1,13 @@
+<div class="app-shell" [class.admin-shell]="isAdminShell()">
+  @if (!isAdminShell()) {
+    <app-header></app-header>
+  }
+
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+
+  @if (!isAdminShell()) {
+    <app-footer></app-footer>
+  }
+</div>

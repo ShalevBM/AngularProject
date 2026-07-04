@@ -1,0 +1,75 @@
+.list-page {
+  width: 100%;
+  direction: rtl;
+  text-align: right;
+}
+
+.list-page h1 {
+  font-size: 1.3rem;
+  color: #1a1a1a;
+  margin: 0 0 1.25rem 0;
+}
+
+.empty-text {
+  color: #666666;
+  font-size: 0.9rem;
+}
+
+.error-banner {
+  background-color: #fdecea;
+  color: #c0392b;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.order-table th,
+.order-table td {
+  padding: 0.75rem 1rem;
+  text-align: right;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 0.9rem;
+}
+
+.order-table th {
+  background-color: #f0f0f0;
+  color: #333333;
+  font-weight: 600;
+}
+
+.order-table select {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #c0392b;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0;
+}
+
+@media (max-width: 768px) {
+  .order-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

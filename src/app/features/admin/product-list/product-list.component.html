@@ -1,0 +1,54 @@
+<section class="list-page">
+  <div class="list-header">
+    <h1>מוצרים</h1>
+    <a routerLink="/admin/products/new" class="add-btn">מוצר חדש</a>
+  </div>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  @if (isLoading()) {
+    <app-loading-spinner text="טוען מוצרים..."></app-loading-spinner>
+  } @else if (products().length === 0) {
+    <p class="empty-text">אין מוצרים להצגה</p>
+  } @else {
+    <div class="table-scroll">
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>תמונה</th>
+          <th>שם</th>
+          <th>מחיר</th>
+          <th>מלאי</th>
+          <th>פעולות</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of products(); track product.id) {
+          <tr>
+            <td>
+              <img [src]="product.imageUrl || 'assets/product-placeholder.svg'" [alt]="product.name" class="thumb" loading="lazy" />
+            </td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.price }} ₪</td>
+            <td>{{ product.stock }}</td>
+            <td class="actions-cell">
+              <a [routerLink]="['/admin/products/edit', product.id]" class="edit-link">עריכה</a>
+              <button type="button" class="delete-btn" (click)="requestDelete(product)">מחיקה</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    </div>
+  }
+
+  <app-confirm-dialog
+    [isOpen]="!!productPendingDelete()"
+    title="מחיקת מוצר"
+    [message]="'למחוק את המוצר ' + (productPendingDelete()?.name ?? '') + '?'"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()">
+  </app-confirm-dialog>
+</section>

@@ -1,0 +1,50 @@
+<section class="list-page">
+  <div class="list-header">
+    <h1>קטגוריות</h1>
+    <a routerLink="/admin/categories/new" class="add-btn">קטגוריה חדשה</a>
+  </div>
+
+  @if (errorMessage()) {
+    <p class="error-banner">{{ errorMessage() }}</p>
+  }
+
+  @if (isLoading()) {
+    <app-loading-spinner text="טוען קטגוריות..."></app-loading-spinner>
+  } @else if (categories().length === 0) {
+    <p class="empty-text">אין קטגוריות להצגה</p>
+  } @else {
+    <div class="table-scroll">
+    <table class="category-table">
+      <thead>
+        <tr>
+          <th>תמונה</th>
+          <th>שם</th>
+          <th>פעולות</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (category of categories(); track category.id) {
+          <tr>
+            <td>
+              <img [src]="category.imageUrl || 'assets/product-placeholder.svg'" [alt]="category.name" class="thumb" loading="lazy" />
+            </td>
+            <td>{{ category.name }}</td>
+            <td class="actions-cell">
+              <a [routerLink]="['/admin/categories/edit', category.id]" class="edit-link">עריכה</a>
+              <button type="button" class="delete-btn" (click)="requestDelete(category)">מחיקה</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    </div>
+  }
+
+  <app-confirm-dialog
+    [isOpen]="!!categoryPendingDelete()"
+    title="מחיקת קטגוריה"
+    [message]="deleteWarningMessage() || ('למחוק את הקטגוריה ' + (categoryPendingDelete()?.name ?? '') + '?')"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()">
+  </app-confirm-dialog>
+</section>

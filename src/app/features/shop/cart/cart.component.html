@@ -1,0 +1,49 @@
+<section class="cart-page">
+  <h1>עגלת קניות</h1>
+
+  @if (stockMessage()) {
+    <p class="stock-error">{{ stockMessage() }}</p>
+  }
+
+  @if (displayItems().length === 0) {
+    <p class="empty-text">העגלה שלך ריקה</p>
+    <a routerLink="/shop" class="continue-link">המשך לקנות</a>
+  } @else {
+    <div class="cart-items">
+      @for (item of displayItems(); track item.productId + item.size + item.color) {
+        <div class="cart-item">
+          <img
+            [ngSrc]="item.imageUrl || 'assets/product-placeholder.svg'"
+            [alt]="item.name"
+            width="120"
+            height="150"
+          />
+
+          <div class="cart-item-info">
+            <h3>{{ item.name }}</h3>
+            <p class="cart-item-meta">מידה: {{ item.size }} | צבע: {{ item.color }}</p>
+            <p class="cart-item-price">{{ item.price }} ₪</p>
+            @if (item.stock <= 0) {
+              <p class="stock-warning">המוצר אזל מהמלאי</p>
+            } @else if (item.quantity >= item.stock) {
+              <p class="stock-warning">מקסימום במלאי: {{ item.stock }}</p>
+            }
+          </div>
+
+          <div class="quantity-controls">
+            <button type="button" aria-label="הפחת כמות" [disabled]="item.quantity <= 1" (click)="decreaseQuantity(item)">-</button>
+            <span>{{ item.quantity }}</span>
+            <button type="button" aria-label="הוסף כמות" [disabled]="item.quantity >= item.stock" (click)="increaseQuantity(item)">+</button>
+          </div>
+
+          <button type="button" class="remove-btn" (click)="removeItem(item)">הסר</button>
+        </div>
+      }
+    </div>
+
+    <div class="cart-summary">
+      <p class="total-price">סה"כ: {{ totalPrice() }} ₪</p>
+      <a routerLink="/shop/checkout" class="checkout-btn">מעבר לתשלום</a>
+    </div>
+  }
+</section>
